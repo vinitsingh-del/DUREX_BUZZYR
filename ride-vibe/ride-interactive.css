@@ -1,0 +1,25 @@
+/* Scoped interaction layer; existing media dimensions and control layout stay intact. */
+#top #how-to-use .ride-demo-zoom-trigger{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;overflow:hidden;cursor:zoom-in;color:#171044}
+#top #how-to-use #howUseImage{animation:none!important;transform:none;object-fit:contain;pointer-events:none;user-select:none}
+#top #how-to-use .ride-demo-zoom-label{position:absolute;right:12px;bottom:12px;padding:7px 13px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:#b6ecff;color:#171044;font:700 12px/1.2 'Assist',Arial,sans-serif}
+#top #how-to-use .ride-demo-zoom-trigger:focus-visible{outline:3px solid #b6ecff;outline-offset:-4px}
+#top #how-to-use #howUseImage[data-step="1"],#howZoomImage[data-step="1"]{animation:ride-product-buzz .105s linear infinite!important}
+#top #how-to-use #howUseImage[data-step="2"],#howZoomImage[data-step="2"]{animation:ride-product-double .13s linear infinite!important}
+@keyframes ride-product-buzz{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(1.4px,-.6px) rotate(.2deg)}75%{transform:translate(-1.4px,.6px) rotate(-.2deg)}}
+@keyframes ride-product-double{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2px,-1px) rotate(.35deg)}50%{transform:translate(0,1px) rotate(0)}75%{transform:translate(-2px,-1px) rotate(-.35deg)}}
+.ride-zoom-dialog{box-sizing:border-box;width:min(94vw,960px);max-width:94vw;max-height:94dvh;padding:56px 16px 14px;border:1px solid #9b7bd1;border-radius:24px;background:#22105f;color:#fff;overflow:hidden;font-family:'Assist',Arial,sans-serif}
+.ride-zoom-dialog::backdrop{background:rgba(8,6,32,.85)}
+.ride-zoom-close{position:absolute;top:12px;right:16px}
+.ride-zoom-dialog button{border:1px solid #b6ecff;border-radius:999px;background:#b6ecff;color:#171044;min-height:40px;min-width:44px;padding:8px 16px;font:700 14px/1.2 'Assist',Arial,sans-serif;cursor:pointer}
+.ride-zoom-dialog button:disabled{opacity:.45;cursor:default}
+.ride-zoom-dialog button:focus-visible{outline:3px solid #ffe22b;outline-offset:3px}
+.ride-zoom-stage{position:relative;display:grid;place-items:center;width:100%;height:min(66dvh,640px);overflow:hidden;border-radius:14px;touch-action:none;cursor:zoom-in;user-select:none}
+.ride-zoom-stage.is-zoomed{cursor:grab}
+.ride-zoom-stage.is-dragging{cursor:grabbing}
+.ride-zoom-transform{position:absolute;inset:0;transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(var(--zoom,1));transform-origin:center;will-change:transform;pointer-events:none}
+#howZoomImage{display:block;width:100%;height:100%;object-fit:contain;user-select:none;animation:none;pointer-events:none}
+.ride-zoom-tools{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+#howZoomLevel{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.ride-zoom-help{text-align:center;font-size:12px;margin:9px 0 0;color:#ded4f4}
+@media(max-width:600px){.ride-zoom-dialog{padding:54px 10px 12px;border-radius:18px}.ride-zoom-stage{height:58dvh}}
+@media(prefers-reduced-motion:reduce){#top #how-to-use #howUseImage[data-step],#howZoomImage[data-step]{animation:none!important}}

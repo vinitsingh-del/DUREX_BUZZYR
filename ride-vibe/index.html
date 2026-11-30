@@ -41,7 +41,8 @@
 <link href="client-markups.css?v=3" rel="stylesheet"/>
 <link href="feature-motion.css?v=2" rel="stylesheet"/>
 <link href="ride-vibe.css?v=beige-frames-1" rel="stylesheet"/>
-<link href="beige-media.css?v=uploaded-images-2" rel="stylesheet"/></head>
+<link href="beige-media.css?v=uploaded-images-2" rel="stylesheet"/>
+<link href="ride-interactive.css?v=1" rel="stylesheet"/></head>
 <body>
 <div aria-label="Loading Durex Play Ride &amp; Vibe" class="site-preloader" id="sitePreloader" role="status">
 <span aria-hidden="true" class="site-preloader-logo">durex</span>
@@ -136,7 +137,10 @@
 <div class="how-demo-shell">
 <header class="how-demo-heading"><p>HOW TO USE</p><h2 id="howDemoTitle">Ready, Set, Buzz!</h2></header>
 <div class="how-demo-media">
-<img alt="Ride &amp; Vibe MAX, buzzing and pulsating controls" class="ride-demo-image" height="1080" id="howUseImage" loading="lazy" src="assets/ride-vibe/max.jpg" width="1080"/>
+<button aria-label="Zoom product image" aria-haspopup="dialog" class="ride-demo-zoom-trigger" id="howZoomOpen" type="button">
+<img alt="Ride &amp; Vibe product and its controls" class="ride-demo-image" data-step="0" height="1536" id="howUseImage" loading="lazy" src="assets/ride-vibe/interactive-product.webp" width="2048"/>
+<span aria-hidden="true" class="ride-demo-zoom-label">Zoom</span>
+</button>
 </div>
 <div aria-label="Choose a control step" class="how-demo-controls" role="group">
 <button aria-controls="howDemoOptions" aria-label="Previous step" class="how-demo-arrow" data-how-direction="-1" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7"></path></svg></button>
@@ -376,7 +380,22 @@
 </aside>
 <script defer="" src="product-story.js?v=2"></script>
 <script defer="" src="glass-compare.js?v=1"></script>
-<script defer="" src="script.js?v=client-feedback-19"></script>
+<dialog aria-label="Ride &amp; Vibe product zoom" class="ride-zoom-dialog" id="howZoomDialog">
+<button aria-label="Close product zoom" class="ride-zoom-close" id="howZoomClose" type="button">Close</button>
+<div class="ride-zoom-stage" id="howZoomStage">
+<div class="ride-zoom-transform" id="howZoomTransform"><img alt="Ride &amp; Vibe product detail" data-step="0" draggable="false" height="1536" id="howZoomImage" src="assets/ride-vibe/interactive-product.webp" width="2048"/></div>
+</div>
+<div aria-label="Image zoom controls" class="ride-zoom-tools">
+<button aria-label="Zoom out" id="howZoomOut" type="button">−</button>
+<output aria-live="polite" id="howZoomLevel">100%</output>
+<button aria-label="Zoom in" id="howZoomIn" type="button">+</button>
+<button id="howZoomReset" type="button">Reset</button>
+</div>
+<p class="ride-zoom-help">Scroll or pinch to zoom. Drag to move.</p>
+</dialog>
+<script defer="" src="script.js?v=interactive-product-20"></script>
+<script defer="" src="ride-interactive.js?v=1"></script>
 </body>
 </html>
+
 

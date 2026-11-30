@@ -160,8 +160,15 @@ const syncHowStepToVideo=()=>{
   const progress=Math.min(.9999,Math.max(0,howUseVideo.currentTime/howUseVideo.duration));
   setHowStep(Math.floor(progress*howModeCards.length));
 };
-const howImages=['max','controls','texture','max'];
-const chooseHowStep=index=>{setHowStep(index);const im=$('#howUseImage');if(im){im.src='assets/ride-vibe/'+howImages[index]+'.jpg';im.dataset.step=String(index);}};
+const chooseHowStep=index=>{
+  setHowStep(index);
+  // Every step uses the same product; the selected mode controls only motion.
+  const step=String(activeHowStep);
+  const im=$('#howUseImage');
+  const zoomImage=$('#howZoomImage');
+  if(im) im.dataset.step=step;
+  if(zoomImage) zoomImage.dataset.step=step;
+};
 howModeCards.forEach((card,index)=>{card.addEventListener('click',()=>chooseHowStep(index));card.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const n=howModeCards.length;const next=event.key==='Home'?0:event.key==='End'?n-1:(index+(event.key==='ArrowRight'?1:n-1))%n;howModeCards[next].focus({preventScroll:true});chooseHowStep(next);});});
 $$('[data-how-direction]').forEach(button=>button.addEventListener('click',()=>chooseHowStep((Math.max(0,activeHowStep)+Number(button.dataset.howDirection)+howModeCards.length)%howModeCards.length)));
 setHowStep(0);
@@ -413,3 +420,4 @@ initialiseHorizontalRail({
   fan:false,
   initialIndex:0
 });
+
