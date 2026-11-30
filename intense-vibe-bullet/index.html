@@ -40,7 +40,7 @@
 <link href="desktop-card-sizing.css" rel="stylesheet"/>
 <link href="client-markups.css" rel="stylesheet"/>
 <link href="feature-motion.css" rel="stylesheet"/>
-<link href="bullet-product.css" rel="stylesheet"/></head>
+<link href="bullet-product.css?v=20261201-zoom" rel="stylesheet"/></head>
 <body>
 <div aria-label="Loading Durex Intense Vibe Bullet" class="site-preloader" id="sitePreloader" role="status">
 <span aria-hidden="true" class="site-preloader-logo">durex</span>
@@ -135,7 +135,16 @@
 <div class="how-demo-shell">
 <header class="how-demo-heading"><p>HOW TO USE</p><h2 id="howDemoTitle">Ready, Set, Buzz!</h2></header>
 <div class="how-demo-media">
-<img alt="Intense Vibe Bullet product and packaging" decoding="async" height="1000" id="howUseImage" loading="lazy" src="assets/bullet/product.webp" width="1000"/><span aria-hidden="true" class="bullet-step-indicator">01</span>
+<button aria-label="Zoom in on the product" aria-pressed="false" class="bullet-zoom-trigger" type="button">
+<span class="bullet-zoom-layer"><img alt="Intense Vibe Bullet product and packaging" decoding="async" height="300" id="howUseImage" loading="lazy" src="assets/bullet/product-transparent.png" width="300"/></span>
+</button>
+<span aria-hidden="true" class="bullet-step-indicator">01</span>
+<div aria-label="Product image zoom" class="bullet-zoom-controls" role="group">
+<button aria-label="Zoom out" data-bullet-zoom="out" disabled type="button">−</button>
+<button aria-label="Reset image zoom" data-bullet-zoom="reset" type="button">1×</button>
+<button aria-label="Zoom in" data-bullet-zoom="in" type="button">+</button>
+</div>
+<span aria-live="polite" class="bullet-demo-status">Vibration off.</span>
 </div>
 <div aria-label="Choose a control step" class="how-demo-controls" role="group">
 <button aria-controls="howDemoOptions" aria-label="Previous step" class="how-demo-arrow" data-how-direction="-1" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7"></path></svg></button>
@@ -319,5 +328,5 @@
 <script defer="" src="product-story.js"></script>
 <script defer="" src="glass-compare.js"></script>
 <script defer="" src="script.js"></script>
-<script defer="" src="bullet-product.js"></script></body>
+<script defer="" src="bullet-product.js?v=20261201-zoom"></script></body>
 </html>
