@@ -1,0 +1,34 @@
+/* Product-only media adapters. The locked Buzzy Rabbit theme is loaded before this file. */
+#top #shop .main-media-card{background:radial-gradient(ellipse at 40% 28%,#f7e8d6,#dfc8b3 72%)!important;isolation:isolate;overflow:hidden}
+#top #shop #mainImage{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;background:transparent!important;transform:scale(.96);transition:opacity .25s,transform .8s ease;mix-blend-mode:multiply}
+#top #shop .main-media-card:has(#mainImage:not([src$="product.webp"])){background:#23084d!important}
+#top #shop #mainImage:not([src$="product.webp"]){mix-blend-mode:normal;transform:none!important}
+#top #shop .main-media-card:hover #mainImage[src$="product.webp"]{transform:scale(1.025)}
+#top #shop .thumb img{object-fit:contain!important}
+#top #shop .thumb{background:#f3e6d6!important}
+#top #shop .thumb:first-child img{mix-blend-mode:multiply}
+#how-to-use .how-demo-media{background:radial-gradient(ellipse at 40% 28%,#f7e8d6,#dfc8b3 72%);isolation:isolate}
+#howUseImage{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;animation:bullet-breathe 6s ease-in-out infinite;transition:opacity .24s,transform .6s}
+#howUseImage:not([src$="product.webp"]){mix-blend-mode:normal}
+.bullet-step-indicator{position:absolute;left:14px;bottom:14px;border:1px solid #fff8;background:#ffffff3d;color:#221046;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font:700 12px 'One',sans-serif;backdrop-filter:blur(10px)}
+#product-story .usp-photo{background:#210847!important}
+#product-story .usp-photo img{object-fit:contain!important;transform:none!important;height:100%!important;width:100%!important}
+#product-care .care-routine-photo{display:block!important;background:#f0e2d0!important;object-fit:contain!important;object-position:center!important;width:100%!important;background-image:none!important;transform:none!important}
+#product-care .care-routine-photo--store{mix-blend-mode:multiply}
+#product-care .care-routine-photo::after,#product-care .care-routine-photo::before{content:none!important}
+#loved .bullet-reel-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#23084d;transition:transform 1s ease}
+#loved .buzzy-reel[data-pos="0"] .bullet-reel-image{animation:bullet-breathe 7s ease-in-out infinite}
+#top #reviews .review-track{animation-duration:42s!important}
+#top #reviews .review-group>.review-card{min-height:180px!important}
+#bundle .section-heading-block p{display:block!important}
+#top .review-author{color:inherit}
+@keyframes bullet-breathe{0%,100%{transform:scale(.95) rotate(-1deg)}50%{transform:scale(1) rotate(1deg)}}
+@media(max-width:700px){
+ #top #shop #mainImage{object-fit:contain!important;mix-blend-mode:multiply}
+ #top #shop #mainImage:not([src$="product.webp"]){mix-blend-mode:normal}
+ #top #reviews .review-group>.review-card{min-height:160px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #howUseImage,#loved .bullet-reel-image{animation:none!important;transform:none!important}
+ #top #shop #mainImage{transition:none!important}
+}
